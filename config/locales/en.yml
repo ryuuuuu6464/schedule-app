@@ -29,3 +29,16 @@
 
 en:
   hello: "Hello world"
+
+ja:
+  activerecord:
+    models:
+      post: 投稿
+  attributes:
+    user:
+    title: タイトル
+    start_date: 開始日
+    end_date: 終了日
+    all_day: 終日
+    memo: メモ
+    updated_at: 更新日
