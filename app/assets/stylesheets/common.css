@@ -1,0 +1,95 @@
+header {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 30px;
+  border-bottom: 7px solid;
+  background-color: #333;
+  color: white;
+  text-align: center;
+}
+
+footer {
+  width: 100%;
+  padding: 15px;
+  background-color: #333;
+  color: white;
+  text-align: center;
+}
+
+body {
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.PageTitle {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.PageTitle text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+a {
+  color: #2962ff;
+  text-decoration: none;
+}
+
+.Button-primary {
+  background-color: #2962ff;
+  color: #fff;
+}
+
+.Button {
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  height: 45px;
+  line-height: 18px;
+  padding: 12px 20px;
+}
+
+.btn {
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.Button__icon {
+    margin-top: -2px;
+    margin-right: 4px;
+}
+
+img, svg {
+    vertical-align: middle;
+}
+
+table th {
+  background-color: #c0c0c0;
+  padding: 10px, 20px;
+}
+
+table td {
+  /* background-color: #f9ecd5; */
+  padding: 10px, 20px;
+}
+
+.notice {
+  background-color: #ccf;
+  padding: 5px;
+}

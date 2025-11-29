@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>【Rails実践課題①】スケジュール管理アプリ</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="SnacBar"> </div>
+      <div class="PageTitle">
+        <h3 class="PageTitle text"> 予定一覧 </h3>
+        <p><%= link_to "新規追加", :new_post %></p>
+      </div>
+
+      <% if flash[:notice] %>
+        <p class="notice"><%= flash[:notice] %></p>
+      <% end %>
+
+      <table>
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>タイトル</th>
+            <th>開始日</th>
+            <th>終了日</th>
+            <th>終日</th>
+            <th>更新日時</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @posts.each do |post| %>
+            <tr>
+              <td><%= post.id %></td>
+              <td><%= post.title %></td>
+              <td><%= post.start_date.strftime('%Y/%m/%d') %></td>
+              <td><%= post.end_date.strftime('%Y/%m/%d') %></td>
+              <td>
+                <% if post.all_day? %>
+                  <%= "〇" %>
+                <% else %>
+                  <%= "" %>
+                <% end %>
+              </td>
+              <td><%= post.updated_at.to_fs(:datetime_jp) %></td>
+              <td><%= link_to "詳細", post %></td>
+              <td><%= link_to "編集", [:edit, post] %></td>
+              <td><%= link_to "削除", post, data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <div class="post_sum">
+        <p>スケジュール合計</p>
+        <%= @posts_count %>
+      </div>
+
+      <div class="todays_date">
+        <p>本日の日付</p>
+        <%= Date.current.strftime('%Y/%m/%d') %>
+    </div>
+  </body>
+</html>
